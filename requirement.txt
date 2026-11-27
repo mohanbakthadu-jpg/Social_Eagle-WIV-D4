@@ -1,0 +1,101 @@
+from crewai import Agent, Task, Crew, Process
+
+Object Used:
+
+Agent = from crewai import Agent
+Task = from crewai import Task
+Crew = from crewai import Crew
+Process = from crewai import Process
+
+
+Learning takeaway from today's CrewAI journey 🚀
+
+You've already encountered several real-world AI engineering issues:
+
+✅ ModuleNotFoundError
+
+Package not installed / wrong Python version
+
+✅ Python 3.15 compatibility issue
+
+Recreated venv with Python 3.11
+
+✅ Missing environment variable
+
+SERPER_API_KEY
+
+✅ Missing import
+
+Agent not imported
+
+✅ Missing tool docstring
+
+Required by @tool
+
+
+TypeError: 'Tool' object is not callable
+----------------------------------------
+
+@tool("Tech News Search")
+ - your function is no longer a normal Python function. 
+   It becomes a CrewAI Tool object.
+
+   Normal Function
+      ↓
+@tool Decorator
+      ↓
+CrewAI Tool Object
+      ↓
+Used by Agents
+-----------------------------------------------------
+tool actually expects:
+
+_run(search_query="Anthropic")
+
+This is a common pattern in modern CrewAI tools because they use Pydantic schemas to validate inputs
+
+
+
+
+You've now learned:
+
+✅ Custom tools
+✅ Docstrings for tools
+✅ Tool schemas (args_schema)
+✅ Positional vs keyword arguments
+✅ How CrewAI agents invoke tools behind the scenes
+
+
+
+What a 403 Unauthorized means
+
+Your Python code is now working correctly. 
+The failure is no longer in your code.
+
+403 Client Error: Forbidden
+Response content: {"message":"Unauthorized.","statusCode":403}
+
+
+✅ Your custom function works
+
+✅ Your search_query parameter is correct
+
+✅ CrewAI successfully reached Serper
+
+✅ The request was sent
+
+❌ Serper rejected the API key
+
+
+Serper is saying:
+----------------
+I received your request,
+but your API key is invalid, missing, expired,
+or not being sent correctly.
+
+the issue is likely one of these:
+--------------------------------
+The Serper API key is invalid.
+The key was regenerated and the old key remains in .env.
+The Serper account has restrictions or is inactive.
+There is a typo/trailing space in the key.
